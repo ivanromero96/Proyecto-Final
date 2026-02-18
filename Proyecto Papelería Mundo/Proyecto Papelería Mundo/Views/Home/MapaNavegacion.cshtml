@@ -1,0 +1,106 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mapa de navegación</title>
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="scss/custom.css">
+        <link rel="stylesheet" href="scss/styles.css">
+    </head>
+<body class=" background2pm textbutton">
+    <header class="borderHeader divunra shadow-sm">
+        <nav class="navbar navbar-expand-sm    text-white" style="background-color:#222A35">
+            <div class="container-fluid">
+                <div class="text-center mx-0">
+                    <img src="~/imagenes/img.png" height="50" width="100" class="img-fluid" />
+                </div>
+                <div class=" w-100 text-white text-center mx-0">
+                    <h1 class="titulo">PAPELERÍA MUNDO</h1>
+                </div>
+                <div class="text-center mx-0">
+                    <img src="~/imagenes/img.png" height="50" width="100" class="img-fluid" />
+                </div>
+            </div>
+        </nav>
+
+    </header>
+    <main>
+		<div class="p-4 background2pm  textocentral">
+			<section class="container my-8">
+				<div class="row justify-content-center">
+                    <div>
+                        <section class="container my-5">
+                            <img class="img-fluid border-3" src="~/imagenes/imagen1.png" />
+                        </section>
+                    </div>
+				</div>
+				<div class=" text-right mb-2 my-3">
+					<a asp-controller="Home" asp-action="Index" class="btn btn-primary" style="background-color:#222A35">Inicio</a>
+				</div>
+			</section>
+		</div>
+	</main>
+    </main>
+    <footer class=" textfooter footer shadow-sm" style="background-color:#222A35">
+        <div class="container-fluid p-0">
+            <div class="row text-center m-0 mt-3">
+                <div class="col-2 borderlinks">
+                    <div class="btn-group btn-sm dropend">
+                        <button type="button" class="btn btn-sm btn-secondary backgroundpm textbutton dropdown-toggle" style="border:none" data-bs-toggle="dropdown" aria-expanded="false">
+                            Redes sociales
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="https://www.facebook.com/?locale=es_LA">Facebook</a></li>
+                            <li><a class="dropdown-item" href="https://www.youtube.com/">YouTube</a></li>
+                            <li><a class="dropdown-item" href="https://www.instagram.com/">Instagram</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-2 borderlinks">
+                    <div class="btn-group btn-sm dropend">
+                        <button type="button" class="btn btn-sm btn-secondary backgroundpm textbutton dropdown-toggle" style="border:none" data-bs-toggle="dropdown" aria-expanded="false">
+                            Contáctenos
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Teléfonos</a></li>
+                            <li><a class="dropdown-item" href="#">Direccion</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-2 borderlinks">
+                    <a href="#" class="text-white" style="text-decoration: dashed;">
+                        Términos y condiciones
+                    </a>
+                </div>
+                <div class="col-4 borderlinks">
+                    <a href="https://youtu.be/I8u6HtYm3-U" class="text-white" style="text-decoration: dashed;">Video tutorial</a>
+                </div>
+                <div class="col-2">
+                    <a href="~/documentos/manual de usuario vol.2.pdf" class="text-white" style="text-decoration: dashed;">Manual de usuario</a>
+                </div>
+            </div>
+            <div class="row text-center m-0 mb-3">
+                <div class="col-0"></div>
+                <div class="col-2 borderlinks"><a href="#"></a></div>
+                <div class="col-2 borderlinks"><a href="#"></a></div>
+                <div class="col-2 borderlinks"><a href="#"></a></div>
+                <div class="col-4 borderlinks">
+                    <a asp-controller="Home" asp-action="Políticadeprivacidadytratamientodedatospersonales"
+                       class="text-white" style="text-decoration: dashed;">
+                        Política de seguridad y privacidad de la
+                        información
+                    </a>
+                </div>
+                <div class="col-2">
+                    <a asp-controller="Home" asp-action="MapaNavegacion" class="text-white" style="text-decoration: dashed;">Mapa del sitio </a>
+                </div>
+            </div>
+            </div>
+    </footer>
+    </body>
+    </html>

@@ -1,0 +1,40 @@
+﻿@model Registro_Venta
+
+@{
+}
+
+<body class="background2pm">
+	<main>
+		<div class="textocentral">
+			<section class="container my-5  mb-5">
+				<div class="row justify-content-center">
+					<div class=" col-4 align-self-center bg-white rounded-4 card" style="border-color:#222A35">
+						<div class="row justify-content-center my-5 mx-6">
+							<div class="col-10">
+								<div class="w-200 text-primary-emphasis">
+									<h2 class="text-sm-center my-5 mb-5">Eliminar Registro</h2>
+									<form asp-action="Delete" asp-controller="RegistrosVentas" method="post">
+										<input asp-for="Id_Registro" type="hidden" class="form-control">
+
+										<div class="alert alert-danger" role="alert">
+											¿Desea eliminar el registro de la venta?
+											<br />
+											Este paso lo realiza bajo su responsabilidad.
+										</div>
+										<br />
+										<button id="elimreg" type="submit" class="btn btn-danger">Eliminar</button>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+				<div class=" text-right mb-5 my-5">
+					<a asp-action="Index" asp-controller="RegistrosVentas" class="btn btn-primary" style="background-color:#222A35"> Volver </a>
+					<a asp-controller="Home" asp-action="Index" class="btn btn-primary  " style="background-color:#222A35">Inicio</a>
+				</div>
+			</section>
+		</div>
+	</main>
+</body>

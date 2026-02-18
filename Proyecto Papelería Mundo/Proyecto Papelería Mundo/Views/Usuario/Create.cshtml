@@ -1,0 +1,93 @@
+﻿@model Proyecto_Papelería_Mundo.ViewModel.UsuarioVM
+
+@{
+	ViewData["Title"] = "Registrar usuario";
+}
+
+<head>
+	<title>
+		Registrar usuario
+	</title>
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="background2pm">
+
+	<main>
+		<div class="  textocentral">
+			<section class="container my-4 ">
+				<div class="row justify-content-center">
+					<div class=" col-12 align-self-center bg-white rounded-4  card " style="border-color:#222A35">
+						<div class="row justify-content-center my-5 mx-6">
+							<div class="col-12">
+								<div class="w-200 text-primary-emphasis">
+									<h2 class="text-sm-center mb-4">Registrar usuario</h2>
+									<form asp-controller="Usuario" asp-action="Create" method="post" class="justify-content-center ">
+										<div class=" row justify-content-center">
+
+											<div class="col-5 mb-2">
+												<label class="control-label">Documento</label>
+												<input type="text" class="form-control" id="cc" maxlength="10" title="No puede tener mas de 10 dígitos" placeholder="Ej.: 11432658" asp-for="número_documento">
+											</div>
+
+											<div class="col-5 mb-2 ">
+												<label class="control-label ">Nombres</label>
+												<input class="form-control justify-content-end" required maxlength="70" type="text"
+													   placeholder="Ej.: Carlos Manuel" asp-for="nombres">
+											</div>
+											<div class="col-5 mb-2">
+												<label class="control-label">Apellidos</label>
+												<input type="text" id="ape" class="form-control" placeholder="Ej.: Rincon Malo" asp-for="apellidos">
+											</div>
+											<div class="col-5 mb-2">
+												<label class="control-label">Teléfono</label>
+												<input class="form-control" id="tel" placeholder="Ej.: 3212016487" type="tel" asp-for="teléfono">
+											</div>
+											<div class="col-5 mb-2">
+												<label class="control-label">Dirección</label>
+												<input class="form-control" id="dir" placeholder="Ej.: Calle 2b # 5-12" type="text" asp-for="dirección">
+											</div>
+											<div class="col-5 mb-2">
+												<label class="control-label">E-mail</label>
+												<input class="form-control" id="ema" placeholder="Ej.: carlosrm1@gmail.com" type="email" asp-for="correo">
+											</div>
+											<div class="col-5 mb-2">
+												<label class="control-label">Contraseña</label>
+												<input class="form-control" id="con" placeholder="Ingrese contraseña segura" type="password" asp-for="contraseña">
+											</div>
+											<div class="col-5 mb-2">
+												<label class="control-label">Rol</label>
+												<select asp-for=rol_id class="form-control" id="rol" placeholder="Seleccione rol">
+													<option value="1">Administrador</option>
+													<option value="2">Cajero</option>
+												</select>
+											</div>
+
+											<div class=" text-sm-center mb-3">
+												<button class=" btn btn-primary" id="ru" type="submit">Guardar</button>
+											</div>
+											@if (ViewData["Mensaje5"] != null)
+											{
+												<div class="alert-danger text-center" style="width:500px" role="alert">
+													<output>@ViewData["Mensaje5"]</output>
+												</div>
+											}
+
+										</div>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+				<div class=" text-right mb-2 my-3">
+					<a asp-controller="Usuario" asp-action="Index" class="btn btn-primary" style="background-color:#222A35">Usuarios</a>
+					<a asp-controller="Home" asp-action="Index" class="btn btn-primary  " style="background-color:#222A35">Inicio</a>
+				</div>
+
+			</section>
+
+		</div>
+	</main>
+
+</body>

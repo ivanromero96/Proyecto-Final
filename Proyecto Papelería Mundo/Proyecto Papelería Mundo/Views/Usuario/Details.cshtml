@@ -1,0 +1,68 @@
+﻿@model Proyecto_Papelería_Mundo.Models.usuario
+
+@{
+	ViewData["Title"] = "Detalles Uusario";
+}
+
+<body class="background2pm">
+	<main>
+		<div class="p-3  background2pm textocentral">
+			<section class="container my-5">
+				<div class="row justify-content-center">
+					<div class="col-5 align-self-center bg-white rounded-4  card " style="border-color:#222A35">
+						<div class="row justify-content-center my-5 mx-4">
+							<div class="col-12">
+								<h2> Detalles del usuario</h2>
+
+								<div class="mb-3">
+									<label>Id:</label>
+									<label>@Model.id_usuario </label>
+
+								</div>
+								<div class="mb-3">
+									<label>Nombres:</label>
+									<label>@Model.nombres </label>
+
+								</div>
+								<div class="mb-3">
+									<label>Apellidos:</label>
+									<label>@Model.apellidos </label>
+
+								</div>
+								<div class="mb-3">
+									<label>Documento:</label>
+									<label>@Model.número_documento </label>
+
+								</div>
+								<div class="mb-3">
+									<label>Teléfono:</label>
+									<label>@Model.teléfono </label>
+
+								</div>
+								<div class="mb-3">
+									<label>Dirección:</label>
+									<label>@Model.dirección </label>
+
+								</div>
+								<div class="mb-3">
+									<label>E-mail:</label>
+									<label>@Model.correo </label>
+
+								</div>
+								<div class="mb-3">
+									<label>Rol:</label>
+									<label>@Model.rol.Nombre_rol </label>
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class=" text-right mb-2 my-3">
+					<a asp-controller="Usuario" asp-action="Index" class="btn btn-primary" style="background-color:#222A35">Usuarios</a>
+					<a asp-controller="Home" asp-action="Index" class="btn btn-primary  " style="background-color:#222A35">Inicio</a>
+				</div>
+			</section>
+		</div>
+	</main>
+</body>

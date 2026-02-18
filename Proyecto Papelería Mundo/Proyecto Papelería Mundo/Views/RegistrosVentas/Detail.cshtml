@@ -1,0 +1,78 @@
+﻿@using System.Globalization
+@model Proyecto_Papelería_Mundo.ViewModel.DetallesRVViewModel
+
+@{
+    ViewData["Title"] = "Registros de ventas";
+}
+
+
+<head>
+    <title>
+        Registros de ventas
+    </title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="background2pm">
+    <main>
+        <div class="p-4 background2pm  textocentral">
+            <section class="container my-5">
+                <div class="row justify-content-center">
+                    <div>
+                        <label style="font-size:22px; width: 120px"> Cliente: </label>
+                        <output class="border border-primary bg-light texte text-center" style="width: 200px">@Model.Cliente</output>
+                    </div>
+                    <div>
+                        <label style="font-size:22px; width: 120px"> Usuario: </label>
+                        <output class="border border-primary bg-light texte text-center" style="width: 200px">@Model.Usuario</output><br />
+                    </div>
+                    <div>
+                        <label style="font-size:22px; width: 120px"> Fecha: </label>
+                        <output class="border border-primary bg-light texte text-center" style="width: 200px">@Model.Fecha.ToString("d")</output><br />
+                    </div>
+                    <div class="mb-2">
+                        <label style="font-size:22px; width: 120px"> Total: </label>
+                        <output class="border border-primary bg-light texte text-center" style="width: 200px">@Model.Valor_Venta</output>
+                    </div>
+                    <div class="col-12 align-self-center bg-white rounded-4  card " style="border-color:#222A35">
+                        <h2> Productos vendidos</h2>
+                        <div class="row justify-content-center  mx-7">
+                            <div class="col-12">
+                                <div style="height:300px;overflow:auto;">
+                                    <div class=" text-sm-center text-primary-emphasis">
+                                        <table class=" table ">
+                                            <thead>
+                                                <tr>
+                                                    <th>Nombre</th>
+                                                    <th>Precio/fecha</th>
+                                                    <th>Cantidad</th>
+                                                    <th>Subtotal</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var item in Model.ListaItems)
+                                                {
+                                                    <tr>
+                                                        <td>@item.ProductosDRV.nombre</td>
+                                                        <td>@item.valor_unidad_dia.ToString("C", new CultureInfo("es-CO"))</td>
+                                                        <td>@item.cantidad_vendida</td>
+                                                        <td>@item.valor_cantidad.ToString("C", new CultureInfo("es-CO"))</td>
+                                                        <td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class=" text-right mb-2 my-3">
+                    <a id="volverrv" asp-controller="RegistrosVentas" asp-action="Index" class="btn btn-primary" style="background-color:#222A35">Volver</a>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+

@@ -1,0 +1,84 @@
+﻿@using System.Globalization
+@model List<Proyecto_Papelería_Mundo.Models.productos>
+@{
+    ViewData["Title"] = "Lista de productos";
+}
+<head>
+    <title>
+        Lista de productos
+    </title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="background2pm">
+    <main>
+        <div class="p-4 background2pm  textocentral">
+            <section class="container my-4">
+                <div class="row justify-content-center">
+                    <div class="mb-2 text-right">
+                        <form asp-controller="ListaCompra" asp-action="ListaProductos">
+                            <input type="text" name="buscar" class="rounded-4  border-primary text-sm-center"
+                                   placeholder="Buscar producto " />
+                        </form>
+                    </div>
+                    <div class="col-12 align-self-center bg-white rounded-4  card " style="border-color:#222A35">
+                        <h2> Productos disponibles</h2>
+                        <div class="row justify-content-center my-5 mx-6">
+                            <div class="col-12">
+                                <div style="height:300px;overflow:auto;">
+                                    <div class=" text-sm-center  w-200 text-primary-emphasis">
+                                        <table class=" table ">
+                                            <thead>
+                                                <tr>
+                                                    <th>Id</th>
+                                                    <th>Referencia</th>
+                                                    <th>Nombre</th>
+                                                    <th>Precio</th>
+                                                    <th> Cantidad  </th>
+                                                    <th> </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var item in Model)
+                                                {
+                                                    <tr>
+                                                        <td>@item.id</td>
+                                                        <td>@item.referencia</td>
+                                                        <td>@item.nombre</td>
+                                                        <td>@item.precio.ToString("C", new CultureInfo("es-CO"))</td>
+                                                        <td>@item.cantidad_disponible</td>
+                                                        <td>
+                                                            @if (item.cantidad_disponible == 0)
+                                                            {
+                                                                <div class="alert-danger" role="alert">
+                                                                    No disponible
+                                                                </div>
+                                                            }
+                                                            else
+                                                            {
+                                                                <a asp-action="Create" asp-controller="ListaCompra" class="btn btn-success " asp-route-id="@item.id">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart-plus" viewBox="0 0 16 16">
+                                                                        <path d="M9 5.5a.5.5 0 0 0-1 0V7H6.5a.5.5 0 0 0 0 1H8v1.5a.5.5 0 0 0 1 0V8h1.5a.5.5 0 0 0 0-1H9z" />
+                                                                        <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1zm3.915 10L3.102 4h10.796l-1.313 7zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0m7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
+                                                                    </svg>
+                                                                    Agregar
+                                                                </a>
+                                                            }
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class=" text-right mb-2 my-3">
+                    <a asp-controller="ListaCompra" asp-action="Index" class="btn btn-primary  " style="background-color:#222A35">Volver</a>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary  " style="background-color:#222A35">Inicio</a>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>

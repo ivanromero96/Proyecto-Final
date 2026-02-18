@@ -1,0 +1,95 @@
+﻿@using System.Globalization
+@model List<Proyecto_Papelería_Mundo.Models.ListaCompra>
+
+@{
+	ViewData["Title"] = "Lista de compras";
+}
+
+
+<head>
+	<title>
+		Lista de compras
+	</title>
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="background2pm">
+	<main>
+		<div class="p-4 background2pm  textocentral">
+			<section class="container my-5">
+				<div class="row justify-content-center">
+					<div class="mb-2">
+						<a asp-controller="ListaCompra"  id="catalogo1" asp-action="ListaProductos">
+							<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="Green"
+								 class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
+								<path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3z" />
+							</svg>
+							Agregar producto a la lista
+						</a>
+					</div>
+
+					<div class="mb-2 text-right">
+
+						<div class="mb-2 text-right">
+							<form asp-controller="ListaCompra" asp-action="Index">
+								<input type="text" name="buscar" class="rounded-4  border-primary text-sm-center"
+									   placeholder="Buscar producto " />
+							</form>
+						</div>
+					</div>
+					<div class="col-12 align-self-center bg-white rounded-4  card " style="border-color:#222A35">
+						<h2> Lista de compras</h2>
+						<div class="row justify-content-center my-5 mx-6">
+							<div class="col-12">
+								<div style="height:300px;overflow:auto;">
+									<div class=" text-sm-center  w-200 text-primary-emphasis">
+										<table class=" table ">
+											<thead>
+												<tr>
+													<th>Nombre</th>
+													<th>Cantidad Solicitada</th>
+													<th>Precio</th>
+													<th>Subtotal </th>
+
+													<th> </th>
+												</tr>
+											</thead>
+											<tbody>
+												@foreach (var item in Model)
+												{
+													<tr>
+														<td>@item.ProductosLC.nombre</td>
+														<td>@item.cantidad_solicitada</td>
+														<td>@item.precio.ToString("C", new CultureInfo("es-CO"))</td>
+														<td>@item.precio_cantidad.ToString("C", new CultureInfo("es-CO"))</td>
+														<td>
+															<a asp-controller="ListaCompra" asp-action="Edit" class="btn btn-primary" asp-route-id="@item.id">Editar</a>
+															<a asp-controller="ListaCompra" asp-action="Delete" class="btn btn-danger" asp-route-id="@item.id">Eliminar</a>
+														</td>
+													</tr>
+												}
+											</tbody>
+										</table>
+
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class=" text-right mb-2 my-3">
+					@if (ViewData["Mensaje"] != null)
+					{
+						<label style="font-size:22px"> Total: </label>
+						<output class="border border-primary bg-light texte text-center" style="width: 100px">@ViewData["Mensaje"]</output>		
+					}
+					<a asp-controller="RegistrosVentas" asp-action="Create" class="btn btn-success" id="pai" style="width:100px">Pagar</a>
+				</div>
+				<div class=" text-right mb-2 my-3">
+					<a asp-controller="RegistrosVentas" asp-action="DeleteAll" class="btn btn-danger" style="width:100px">Cancelar</a>
+				</div>
+			</section>
+		</div>
+	</main>
+</body>
+

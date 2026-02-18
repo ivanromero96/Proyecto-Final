@@ -1,0 +1,102 @@
+﻿@model List<Proyecto_Papelería_Mundo.Models.productos>
+@{
+    ViewData["Title"] = "Inicio";
+}
+<head>
+    <title>
+        Menu de Inicio
+    </title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="~/css/site.css" rel="stylesheet" />
+</head>
+
+<body class=" background2pm textbutton">
+    <div>
+        <section class="container my-5">
+            <div class="row text-center" display="grid">
+                <div class="col-4">
+                    <div class="card backgroundpm shadow-lg mb-5 rounded border-2 border-dark">
+                        <img class="img-fluid" src="~/imagenes/whatsapp image 2025-07-27 at 8.07.33 pm (2).jpeg">
+                        <div class="card-body ">
+                            <a asp-controller="ListaCompra" id="listac" asp-action="Index" class="text-decoration-none textbutton">
+                                <h5>Nueva venta</h5>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                                     class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card backgroundpm shadow-lg border-2 border-dark">
+                        <img class="img-fluid" src="~/imagenes/productospm.jpeg">
+                        <div class="card-body ">
+                            <a asp-controller="Productos"  id="mip" asp-action="ListarProductos" class="text-decoration-none textbutton">
+                                <h5>Productos</h5>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                                     class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card backgroundpm shadow-lg border-2 border-dark">
+                        <img class="img-fluid" src="~/imagenes/usuariospm.jpeg">
+                        <div class="card-body ">
+                            <a asp-controller="Usuario" id="mius" asp-action="Index" class="text-decoration-none textbutton">
+                                <h5>Usuarios</h5>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                                     class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="my-2 mb-5  textocentral">
+        <section class=" container ">
+            <div class="row text-center justify-content-md-center" display="grid">
+                <div class="col-4 me-5">
+                    <div class="card backgroundpm shadow-lg border-2 border-dark">
+                        <img class="img-fluid" src="~/imagenes/clientespm2.jpeg" />
+                        <div class="card-body ">
+                            <a asp-controller="Clientes" asp-action="Index" id="mcli" class="text-decoration-none textbutton">
+                                <h5>Clientes</h5>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                     class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4 ms-5" >
+                    <div class="card backgroundpm shadow-lg border-2 border-dark">
+                        <img class="img-fluid" src="~/imagenes/registrospm.jpeg">
+                        <div class="card-body ">
+                            <a asp-controller="RegistrosVentas" id="mirv" asp-action="Index" class="text-decoration-none textbutton">
+                                <h5>Registro de venta</h5>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                     class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+</body>

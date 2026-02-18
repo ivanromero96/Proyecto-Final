@@ -1,0 +1,118 @@
+﻿@using System.Security.Claims;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]Papelería Mundo</title>
+    <link rel=”shortcut icon” type=”image/png” href=”wwwroot\Imagenes\img.png” />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Proyecto_Papelería_Mundo.styles.css" asp-append-version="true" />
+    <link href="c:\users\oscar\source\repos\proyecto papelería mundo\proyecto papelería mundo\wwwroot\css\site.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="config">
+        <header class="shadow-sm">
+            <nav class="navbar navbar-expand-sm borderHeader" style="background-color:#222A35">
+                <div class="container-fluid">
+                    <div class="text-center">
+                        <img src="~/imagenes/img.png" height="50" width="100" class="img-fluid" />
+                    </div>
+                    <div class=" w-100 text-white text-center">
+                        <h1 class="titulo">PAPELERÍA MUNDO</h1>
+                    </div>
+                    <div class=" text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="white"
+                             class="bi bi-person-circle" viewBox="0 0 16 16">
+                            <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                            <path fill-rule="evenodd"
+                                  d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
+                        </svg>
+
+                        <div class="dropdown " style="align-items:center;">
+                            <a class=" dropdown-toggle text-white" style=" text-decoration: none;" style="background-color:#222A35" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                @if (User.Identity!.IsAuthenticated)
+                                {
+                                    @User.Claims.Where(c => c.Type == ClaimTypes.Role).Select(c => c.Value).SingleOrDefault()
+                                }
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-start dropdown-menu-lg-end" style="width:unset" aria-labelledby="dropdownMenuButton1">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Usuario" asp-action="EditProfile">Editar perfil</a></li>
+                                <li><a class="dropdown-item " asp-area="" asp-controller="Home" asp-action="Logout">Cerrar sesion</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </nav>
+
+        </header>
+        <div class="container">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+
+        <footer class=" textfooter footer shadow-sm" style="background-color:#222A35">
+            <div class="container-fluid p-0">
+                <div class="row text-center m-0 mt-3">
+                    <div class="col-2 borderlinks">
+                        <div class="btn-group btn-sm dropend">
+                            <button type="button" class="btn btn-sm btn-secondary backgroundpm textbutton dropdown-toggle" style="border:none" data-bs-toggle="dropdown" aria-expanded="false">
+                                Redes sociales
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="https://www.facebook.com/?locale=es_LA">Facebook</a></li>
+                                <li><a class="dropdown-item" href="https://www.youtube.com/">YouTube</a></li>
+                                <li><a class="dropdown-item" href="https://www.instagram.com/">Instagram</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-2 borderlinks">
+                        <div class="btn-group btn-sm dropend">
+                            <button type="button" class="btn btn-sm btn-secondary backgroundpm textbutton dropdown-toggle" style="border:none" data-bs-toggle="dropdown" aria-expanded="false">
+                                Contáctenos
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Teléfonos</a></li>
+                                <li><a class="dropdown-item" href="#">Direccion</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-2 borderlinks">
+                        <a href="#" class="text-white" style="text-decoration: dashed;">
+                            Términos y condiciones
+                        </a>
+                    </div>
+                    <div class="col-4 borderlinks">
+                        <a href="https://youtu.be/I8u6HtYm3-U" class="text-white" style="text-decoration: dashed;">Video tutorial</a>
+                    </div>
+                    <div class="col-2">
+                        <a href="~/documentos/manual de usuario vol.2.pdf" class="text-white" style="text-decoration: dashed;">Manual de usuario</a>
+                    </div>
+                </div>
+                <div class="row text-center m-0 mb-3">
+                    <div class="col-0"></div>
+                    <div class="col-2 borderlinks"><a href="#"></a></div>
+                    <div class="col-2 borderlinks"><a href="#"></a></div>
+                    <div class="col-2 borderlinks"><a href="#"></a></div>
+                    <div class="col-4 borderlinks">
+                        <a asp-controller="Home" asp-action="Políticadeprivacidadytratamientodedatospersonales"
+                           class="text-white" style="text-decoration: dashed;">
+                            Política de seguridad y privacidad de la
+                            información
+                        </a>
+                    </div>
+                    <div class="col-2"><a asp-controller="Home" asp-action="MapaNavegacion" class="text-white" style="text-decoration: dashed;">Mapa del sitio </a> </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

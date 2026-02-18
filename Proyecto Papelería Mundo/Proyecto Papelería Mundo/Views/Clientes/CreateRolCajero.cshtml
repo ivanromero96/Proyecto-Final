@@ -1,0 +1,70 @@
+﻿@model Proyecto_Papelería_Mundo.ViewModel.ClientesVM
+
+@{
+	ViewData["Title"] = "Registrar cliente";
+}
+
+<head>
+	<title>
+		Registrar cliente
+	</title>
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="background2pm">
+	<main>
+		<div class="  textocentral">
+			<section class="container my-4 ">
+				<div class="row justify-content-center">
+					<div class=" col-12 align-self-center bg-white rounded-4 card" style="border-color:#222A35">
+						<div class="row justify-content-center my-5 mx-6">
+							<div class="col-12">
+								<div class="w-200 text-primary-emphasis">
+									<h2 class="text-sm-center mb-4">Registrar cliente</h2>
+									<form asp-controller="Clientes" asp-action="CreateRolCajero" method="post" class="justify-content-center ">
+										<div class=" row justify-content-center">
+
+											<div class="col-5 mb-2">
+												<label class="control-label">Documento</label>
+												<input class="form-control" placeholder="Ingrese número" asp-for="número_documento">
+											</div>
+
+											<div class="col-5 mb-2 ">
+												<label class="control-label ">Nombres</label>
+												<input class="form-control justify-content-end" required maxlength="70" type="text"
+													   placeholder="Ingrese nombre" asp-for="nombres">
+											</div>
+											<div class="col-5 mb-2">
+												<label class="control-label">Apellidos</label>
+												<input type="text" class="form-control" placeholder="Ingrese referencia " asp-for="apellidos">
+											</div>
+											<div class="col-5 mb-2">
+												<label class="control-label">Teléfono</label>
+												<input class="form-control" placeholder="Ingrese número" type="text" asp-for="teléfono">
+											</div>
+											<div class="col-5 mb-2">
+												<label class="control-label">Dirección</label>
+												<input class="form-control" placeholder="Ingrese número" type="text" asp-for="dirección">
+											</div>
+											<div class="col-5 mb-2">
+												<label class="control-label">E-mail</label>
+												<input class="form-control" placeholder="Ingrese número" type="text" asp-for="correo">
+											</div>
+
+											<div class=" text-sm-center mb-3">
+												<button class=" btn btn-primary" typeof="submit">Guardar</button>
+											</div>
+
+										</div>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class=" text-right mb-2 my-3">
+					<a asp-controller="Home" asp-action="IndexCajero" class="btn btn-primary" style="background-color:#222A35">Cancelar</a>
+				</div>
+			</section>
+		</div>
+	</main>
+</body>

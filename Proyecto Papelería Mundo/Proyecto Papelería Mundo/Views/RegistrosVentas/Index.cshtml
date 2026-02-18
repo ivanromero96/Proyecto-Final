@@ -1,0 +1,78 @@
+﻿@model List<Proyecto_Papelería_Mundo.Models.Registro_Venta>
+
+@{
+	ViewData["Title"] = "Registros de ventas";
+}
+
+
+<head>
+	<title>
+		Registros de ventas
+	</title>
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="background2pm">
+	<main>
+		<div class="p-4 background2pm  textocentral">
+			<section class="container my-5">
+				<div class="row justify-content-center">
+					<div class="mb-2 text-right">
+						<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="bg-primary"
+							 class="bi bi-sort-down-alt " viewBox="0 0 16 16">
+							<path d="M3.5 3.5a.5.5 0 0 0-1 0v8.793l-1.146-1.147a.5.5 0 0 0-.708.708l2 1.999.007.007a.497.497 0 0 0 .7-.006l2-2a.5.5 0 0 0-.707-.708L3.5 12.293zm4 .5a.5.5 0 0 1 0-1h1a.5.5 0 0 1 0 1zm0 3a.5.5 0 0 1 0-1h3a.5.5 0 0 1 0 1zm0 3a.5.5 0 0 1 0-1h5a.5.5 0 0 1 0 1zM7 12.5a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 0-1h-7a.5.5 0 0 0-.5.5" />
+						</svg>
+						<input type="text" class="rounded-4  border-primary text-sm-center"
+							   placeholder="Buscar registro" />
+					</div>
+					<div class="col-12 align-self-center bg-white rounded-4  card " style="border-color:#222A35">
+						<h2> Registros de ventas</h2>
+						<div class="row justify-content-center  mx-7">
+							<div class="col-12">
+								<div style="height:300px;overflow:auto;">
+									<div class=" text-sm-center text-primary-emphasis">
+										<table class=" table ">
+											<thead>
+												<tr>
+													<th>Fecha</th>
+													<th>Valor Venta</th>
+													<th>Cliente</th>
+													<th>Usuario</th>
+													<th>Tipo pago</th>
+													<th> </th>
+												</tr>
+											</thead>
+											<tbody>
+												@foreach (var item in Model)
+												{
+													<tr>
+														
+														<td>@item.Fecha.ToString("d")</td>
+														<td>@item.Valor_Venta</td>
+														<td>@item.ClientesRV.nombres @item.ClientesRV.apellidos</td>
+														<td>@item.UsuarioRV.nombres @item.UsuarioRV.apellidos</td>
+														<td>@item.Tipo_PagoRV.Nombre</td>
+														<td>
+															<a asp-controller="RegistrosVentas" asp-action="Detail" asp-route-id="@item.Id_Registro">Detalles</a>
+															<a asp-controller="RegistrosVentas" asp-action="descarcargarpdf" class="btn btn-secondary" asp-route-id="@item.Id_Registro">Factura</a>
+															<a asp-controller="RegistrosVentas" asp-action="Delete" class="btn btn-danger" asp-route-id="@item.Id_Registro">Eliminar</a>	
+													</tr>
+												}
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class=" text-right mb-2 my-3">
+
+					<a asp-controller="Home" asp-action="Index" class="btn btn-primary" style="background-color:#222A35">Inicio</a>
+				</div>
+			</section>
+		</div>
+	</main>
+</body>
+
+
+

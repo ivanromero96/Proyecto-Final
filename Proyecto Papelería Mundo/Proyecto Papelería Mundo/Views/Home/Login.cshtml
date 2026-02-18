@@ -1,0 +1,147 @@
+﻿@model Proyecto_Papelería_Mundo.ViewModel.LoginVM
+
+@{
+    Layout = null;
+}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papelería Mundo</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="scss/custom.css">
+    <link rel="stylesheet" href="scss/styles.css">
+</head>
+
+<body class="background2pm ">
+    <div class="config">
+        <header class="borderHeader divunra shadow-sm">
+            <nav class="navbar navbar-expand-sm    text-white" style="background-color:#222A35">
+                <div class="container-fluid">
+                    <div class="text-center mx-0">
+                        <img src="~/imagenes/img.png" height="50" width="100" class="img-fluid" />
+                    </div>
+                    <div class=" w-100 text-white text-center mx-0">
+                        <h1 class="titulo">PAPELERÍA MUNDO</h1>
+                    </div>
+                    <div class="text-center mx-0">
+                        <img src="~/imagenes/img.png" height="50" width="100" class="img-fluid" />
+                    </div>
+                </div>
+            </nav>
+
+        </header>
+        <main>
+            <div class=" textocentral">
+                <section class="container  ">
+                    <div class="row justify-content-center">
+                        <div class="col-5 align-self-center bg-white rounded-4 shadow-lg shadow-dark card mb-5 mt-5 mx-4" style="border-color:#222A35">
+                            <div class="row justify-content-center m-3">
+                                <div class="col-12">
+                                    <form class="login needs-validation" novalidate asp-action="Login" asp-controller="Home" method="post">
+                                        <div>
+                                            <h2>Inicio de sesión</h2>
+                                        </div>
+                                        <div class="m-2">
+                                            <label class="form-label">Correo electrónico</label>
+                                            <input type="email" class="form-control" asp-for=" usuario"
+                                                   placeholder="Ingrese su correo">
+                                        </div>
+                                        <div class="m-2">
+                                            <label class="form-label">Contraseña</label>
+                                            <input type="password" class="form-control " id="field"
+                                                   placeholder="Ingrese su contraseña" asp-for=" Contraseña">
+                                        </div>
+                                        <div class="form-check mb-4 mt-2 mx-2 ">
+                                            <input type="checkbox" class="form-check-input" onclick="showPwd()">
+                                            <label class="form-check-label">Mostrar contraseña</label>
+                                        </div>
+                                        <div class="text-sm-center mb-1 mt-2 ">
+                                            <button type="submit" id="LoginButton" class="btn btn-primary justify-content-center w-50 " style="background-color:#222A35">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                     fill="currentColor" class="bi bi-person-square" viewBox="0 0 16 16">
+                                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                                                    <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1v-1c0-1-1-4-6-4s-6 3-6 4v1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                                                </svg> Ingresar
+                                            </button>
+                                        </div>
+                                        @if (ViewData["Mensaje"] != null)
+                                        {
+                                            <div class="alert-danger" role="alert">
+                                                @ViewData["Mensaje"]
+                                            </div>
+                                        }
+                                        <div class="text-center">
+                                            <a href="recuperacion.html">Olvidé mi contraseña</a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+        <footer class=" textfooter footer shadow-sm" style="background-color:#222A35">
+            <div class="container-fluid p-0">
+                <div class="row text-center m-0 mt-3">
+                    <div class="col-2 borderlinks">
+                        <div class="btn-group btn-sm dropend">
+                            <button type="button" class="btn btn-sm btn-secondary backgroundpm textbutton dropdown-toggle" style="border:none" data-bs-toggle="dropdown" aria-expanded="false">
+                              Redes sociales
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="https://www.facebook.com/?locale=es_LA">Facebook</a></li>
+                                <li><a class="dropdown-item" href="https://www.youtube.com/">YouTube</a></li>
+                                <li><a class="dropdown-item" href="https://www.instagram.com/">Instagram</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-2 borderlinks">
+                        <div class="btn-group btn-sm dropend">
+                            <button type="button" class="btn btn-sm btn-secondary backgroundpm textbutton dropdown-toggle" style="border:none" data-bs-toggle="dropdown" aria-expanded="false">
+                                Contáctenos
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Teléfonos</a></li>
+                                <li><a class="dropdown-item" href="#">Direccion</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-2 borderlinks">
+                        <a href="#" class="text-white" style="text-decoration: dashed;">
+                            Términos y condiciones
+                        </a>
+                    </div>
+                    <div class="col-4 borderlinks">
+                        <a href="https://youtu.be/I8u6HtYm3-U" class="text-white" style="text-decoration: dashed;">Video tutorial</a>
+                    </div>
+                    <div class="col-2">
+                        <a href="~/documentos/manual de usuario vol.2.pdf"  class="text-white" style="text-decoration: dashed;">Manual de usuario</a>
+                    </div>
+                </div>
+                <div class="row text-center m-0 mb-3">
+                    <div class="col-0"></div>
+                    <div class="col-2 borderlinks"><a href="#"></a></div>
+                    <div class="col-2 borderlinks"><a href="#"></a></div>
+                    <div class="col-2 borderlinks"><a href="#"></a></div>
+                    <div class="col-4 borderlinks">
+                        <a asp-controller="Home" asp-action="Políticadeprivacidadytratamientodedatospersonales"
+                           class="text-white" style="text-decoration: dashed;">
+                            Política de seguridad y privacidad de la
+                            información
+                        </a>
+                    </div>
+                    <div class="col-2">
+                        <a asp-controller="Home" asp-action="MapaNavegacion" class="text-white" style="text-decoration: dashed;">Mapa del sitio </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/script.js"></script>
+</body>
+

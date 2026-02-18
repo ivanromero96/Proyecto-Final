@@ -1,0 +1,88 @@
+﻿@model List<Proyecto_Papelería_Mundo.Models.clientes>
+
+@{
+	ViewData["Title"] = "Lista de clientes";
+}
+
+
+<head>
+	<title>
+		Lista clientes
+	</title>
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="background2pm">
+	<main>
+		<div class="p-4 background2pm  textocentral">
+			<section class="container my-8">
+				<div class="row justify-content-center">
+					<div class="mb-4">
+						<a asp-controller="Clientes" id="reclie" asp-action="Create">
+							<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="Green"
+								 class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
+								<path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3z" />
+							</svg>
+							Registrar Cliente
+						</a>
+					</div>
+
+					<div class="mb-2 text-right">
+						
+						<form asp-controller="Clientes" asp-action="Index">
+							<input type="text" name="buscar" class="rounded-4  border-primary text-sm-center"
+								   placeholder="Buscar cliente "  />
+							
+						</form>
+					</div>
+					<div class="col-12 align-self-center bg-white rounded-4  card " style="border-color:#222A35">
+						<h2> Lista de clientes</h2>
+						<div class="row justify-content-center  mx-7">
+							<div class="col-12">
+								<div style="height:300px;overflow:auto;">
+									<div class=" text-sm-center text-primary-emphasis">
+										<table class=" table ">
+											<thead>
+												<tr>
+													<th>Documento</th>
+													<th>Nombres</th>
+													<th>Apellidos</th>
+													<th> Teléfono  </th>
+													<th> e-mail  </th>
+													<th> </th>
+												</tr>
+											</thead>
+											<tbody>
+												@foreach (var item in Model)
+												{
+													<tr>
+														<td>@item.número_documento</td>
+														<td>@item.nombres</td>
+														<td>@item.apellidos</td>
+														<td>@item.teléfono</td>
+														<td>@item.correo</td>
+														<td>
+															<a asp-action="Details" asp-controller="Clientes" asp-route-id="@item.id_clientes">Detalles</a>
+															<a asp-controller="Clientes" asp-action="Edit" class="btn btn-primary" style="background-color:#222A35" asp-route-id="@item.id_clientes">Editar</a>
+															<a asp-controller="Clientes" asp-action="Delete" class="btn btn-danger"  asp-route-id="@item.id_clientes">Eliminar</a>
+														</td>
+													</tr>
+												}
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class=" text-right mb-2 my-3">
+
+					<a asp-controller="Home" asp-action="Index" class="btn btn-primary" style="background-color:#222A35">Inicio</a>
+				</div>
+			</section>
+		</div>
+	</main>
+</body>
+
+
+
